@@ -1,0 +1,4 @@
+target/
+data/*.txt
+sorted/*.txt
+output/*.txt
