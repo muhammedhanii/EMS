@@ -2,6 +2,7 @@ package sorting;
 
 import io.EmployeeFileService;
 import model.Employee;
+import utils.AppConstants;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -39,7 +40,7 @@ public class ChunkSorter {
             List<Employee> chunk = fileService.readEmployees(inputFile);
             Collections.sort(chunk, comparator);
 
-            Path sortedFile = sortedDirectory.resolve("sorted_" + inputFile.getFileName());
+            Path sortedFile = sortedDirectory.resolve(AppConstants.SORTED_FILE_PREFIX + inputFile.getFileName());
             fileService.writeEmployees(sortedFile, chunk);
             sortedFiles.add(sortedFile);
         }
