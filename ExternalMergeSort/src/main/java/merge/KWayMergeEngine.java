@@ -82,6 +82,8 @@ public class KWayMergeEngine {
                 } catch (IOException ex) {
                     if (closeException == null) {
                         closeException = ex;
+                    } else {
+                        closeException.addSuppressed(ex);
                     }
                 }
             }

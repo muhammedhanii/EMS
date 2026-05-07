@@ -202,7 +202,9 @@ public class ExternalMergeSortApplication {
             return;
         }
         try (Stream<Path> stream = Files.list(directory)) {
-            for (Path path : stream.collect(Collectors.toList())) {
+            var iterator = stream.iterator();
+            while (iterator.hasNext()) {
+                Path path = iterator.next();
                 if (Files.isRegularFile(path)) {
                     Files.delete(path);
                 }
