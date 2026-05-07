@@ -65,8 +65,8 @@ public class KWayMergeEngine {
             for (BufferedReader reader : readers) {
                 try {
                     reader.close();
-                } catch (IOException ignored) {
-                    // Best effort close.
+                } catch (IOException exception) {
+                    System.err.println("Failed to close reader during merge cleanup: " + exception.getMessage());
                 }
             }
         }

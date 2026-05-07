@@ -33,6 +33,15 @@ public class PerformanceTracker {
         this.totalNanos = totalNanos;
     }
 
+    /**
+     * Recomputes total time when both sorting and merging times are available.
+     */
+    public void recomputeTotalFromPartialRuns() {
+        if (sortingNanos > 0 && mergingNanos > 0) {
+            totalNanos = sortingNanos + mergingNanos;
+        }
+    }
+
     public String formattedReport() {
         return "Sorting Time : " + formatNanos(sortingNanos) + System.lineSeparator() +
                 "Merging Time : " + formatNanos(mergingNanos) + System.lineSeparator() +

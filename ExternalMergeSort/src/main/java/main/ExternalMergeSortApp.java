@@ -41,8 +41,8 @@ public class ExternalMergeSortApp {
 
         this.fileService = new EmployeeFileService();
         this.dataGenerator = new EmployeeDataGenerator(fileService);
-        this.chunkSorter = new ChunkSorter(fileService, EmployeeComparators.BY_ID_THEN_LAST_NAME);
-        this.mergeEngine = new KWayMergeEngine(EmployeeComparators.BY_ID_THEN_LAST_NAME);
+        this.chunkSorter = new ChunkSorter(fileService, EmployeeComparators.BY_ID_THEN_LAST_NAME_THEN_DETAILS);
+        this.mergeEngine = new KWayMergeEngine(EmployeeComparators.BY_ID_THEN_LAST_NAME_THEN_DETAILS);
         this.performanceTracker = new PerformanceTracker();
     }
 
@@ -107,9 +107,7 @@ public class ExternalMergeSortApp {
         long elapsed = System.nanoTime() - start;
 
         performanceTracker.setSortingNanos(elapsed);
-        if (performanceTracker.getMergingNanos() > 0) {
-            performanceTracker.setTotalNanos(performanceTracker.getSortingNanos() + performanceTracker.getMergingNanos());
-        }
+        performanceTracker.recomputeTotalFromPartialRuns();
 
         System.out.println("Sorted " + sortedFiles.size() + " chunk files into: " + sortedDirectory);
     }
@@ -126,9 +124,7 @@ public class ExternalMergeSortApp {
         long elapsed = System.nanoTime() - start;
 
         performanceTracker.setMergingNanos(elapsed);
-        if (performanceTracker.getSortingNanos() > 0) {
-            performanceTracker.setTotalNanos(performanceTracker.getSortingNanos() + performanceTracker.getMergingNanos());
-        }
+        performanceTracker.recomputeTotalFromPartialRuns();
 
         System.out.println("Merged " + sortedFiles.size() + " files into: " + finalOutputFile);
     }
